@@ -1,181 +1,134 @@
-# 📊 Customer Churn Analytics & Prediction Platform
+📉 Customer Churn Prediction System
 
-An end-to-end **industry-level data analytics, machine learning, and deep learning project** focused on predicting customer churn and explaining *why* customers leave. The project simulates a real-world business use case used by telecom, banking, SaaS, and subscription-based companies.
+An end-to-end Machine Learning + Analytics platform that predicts customer churn probability, analyzes retention risk, and provides business insights through an interactive dashboard.
 
----
+Designed to showcase Data Analyst • Data Scientist • ML Engineer • AI Engineer skills in a production-ready architecture.
 
-## 🚀 Project Overview
+🚀 Project Highlights
 
-Customer churn directly impacts revenue. This project builds a complete churn prediction pipeline that:
+This system enables businesses to:
 
-* Analyzes customer behavior
-* Predicts churn probability using ML & DL models
-* Explains model decisions using SHAP
-* Visualizes insights via BI dashboards
-* Deploys a real-time prediction web app
+📊 Predict customer churn probability
 
----
+🔎 Identify high-risk customers
 
-## 🧠 Business Problem
+📈 Monitor churn trends over time
 
-> **Objective:** Identify customers likely to churn so proactive retention strategies can be applied.
+🧠 Analyze behavioral & demographic drivers
 
-> **Why it matters:** Retaining customers is significantly cheaper than acquiring new ones.
+🎯 Support data-driven retention strategies
 
-**Primary Metric:** ROC-AUC (to minimize missed churners)
+🖥️ Visualize insights in an interactive dashboard
 
----
+🏗️ System Architecture
+Pipeline Flow
+Dataset → Data Cleaning → Feature Engineering → ML Training → Saved Model
+        → Streamlit Dashboard → Prediction Engine → SQLite Logs
 
-## 🛠️ Tech Stack
-
-* **Programming:** Python
-* **Data Analysis:** Pandas, NumPy
-* **Visualization:** Matplotlib, Seaborn
-* **Machine Learning:** Scikit-learn
-* **Deep Learning:** TensorFlow / Keras
-* **Explainability:** SHAP
-* **BI Tools:** Power BI / Tableau
-* **Deployment:** Streamlit
-
----
-
-## 📂 Project Structure
-
-```
-Customer-Churn-Analytics/
+📂 Project Structure
+customer-churn-analytics/
+│
+├── app/
+│   └── app.py                  # Streamlit dashboard
 │
 ├── data/
-│   └── Telco-Customer-Churn.csv
-│
-├── notebooks/
-│   └── churn_analysis.ipynb
+│   └── churn_dataset.csv       # Training dataset
 │
 ├── models/
-│   ├── churn_model.pkl
-│   └── churn_model.h5
+│   ├── churn_model.pkl         # Trained ML model
+│   └── feature_columns.pkl     # Feature schema
 │
-├── app.py
-├── churn_pipeline.py
+├── database/
+│   └── churn.db                # Prediction logs
+│
+├── src/
+│   ├── train_model.py          # Model training pipeline
+│   └── preprocess.py           # Data preprocessing
+│
 ├── requirements.txt
-└── README.md
-```
+├── README.md
+└── .gitignore
 
----
+🧠 Machine Learning Details
+Model Pipeline
 
-## 🔍 Key Features
+Missing value handling
 
-### ✅ Exploratory Data Analysis (EDA)
+Feature encoding (OneHotEncoder)
 
-* Churn distribution analysis
-* Contract type vs churn behavior
-* Monthly charges and tenure insights
+Feature scaling (StandardScaler)
 
-### ✅ Machine Learning Models
+Classification model:
 
-* Logistic Regression (baseline)
-* Random Forest (high performance)
-* Stratified cross-validation
+Logistic Regression / Random Forest / XGBoost (configurable)
 
-### ✅ Deep Learning Model
+Evaluation Metrics
 
-* Fully connected neural network
-* Dropout regularization
-* Early stopping to prevent overfitting
+Accuracy
 
-### ✅ Model Explainability (SHAP)
+Precision / Recall
 
-* Global feature importance
-* Individual customer churn explanation
-* Business-friendly insights
+F1-Score
 
-### ✅ BI Dashboard
+ROC-AUC
 
-* Executive churn summary
-* Customer risk segmentation
-* Interactive filters (contract, tenure, payment method)
+🖥️ Dashboard Features
 
-### ✅ Deployment (Streamlit)
+📊 KPI summary cards
 
-* Real-time churn prediction web app
-* User-friendly input interface
-* Probability-based risk output
+📈 Churn trend visualization
 
----
+🔔 High-risk customer alerts
 
-## 📈 Model Performance (Sample)
+👥 Customer profile analysis
 
-| Model               | ROC-AUC |
-| ------------------- | ------- |
-| Logistic Regression | ~0.82   |
-| Random Forest       | ~0.85   |
-| Deep Learning       | ~0.86   |
+🎯 Real-time churn prediction form
 
----
+🗂️ Prediction history logging
 
-## 🧪 How to Run the Project
+⚙️ Installation & Run
+1️⃣ Clone the repository
+git clone https://github.com/Jay1212Hack/customer-churn-prediction.git
+cd customer-churn-prediction
 
-### 1️⃣ Clone Repository
+2️⃣ Create virtual environment
+python -m venv venv
+venv\Scripts\activate     # Windows
 
-```bash
-git clone https://github.com/your-username/customer-churn-analytics.git
-cd customer-churn-analytics
-```
-
-### 2️⃣ Install Dependencies
-
-```bash
+3️⃣ Install dependencies
 pip install -r requirements.txt
-```
 
-### 3️⃣ Run Analysis Notebook
+4️⃣ Train the model
+python src/train_model.py
 
-Open `notebooks/churn_analysis.ipynb`
+5️⃣ Run the dashboard
+streamlit run app/app.py
 
-### 4️⃣ Run Streamlit App
+📊 Use Cases
 
-```bash
-streamlit run app.py
-```
+Telecom churn reduction
 
----
+Subscription retention analytics
 
-## 📊 Power BI / Tableau Dashboard
+Banking customer attrition monitoring
 
-The dashboard includes:
+SaaS user engagement analysis
 
-* Churn KPIs
-* High-risk customer identification
-* Churn drivers by contract and billing
+🧩 Tech Stack
 
-*(Dashboard file can be shared upon request or linked here)*
+Python
 
----
+Pandas, NumPy, Scikit-learn
 
-## 📝 Resume Highlights
+Streamlit
 
-* Built scalable ML pipelines optimized for ROC-AUC
-* Applied SHAP explainability to identify churn drivers
-* Designed BI dashboards for executive insights
-* Deployed an end-to-end churn prediction web application
+SQLite
 
----
+Plotly / Matplotlib
 
-## 🎯 Future Enhancements
+👨‍💻 Author
 
-* Model monitoring & retraining
-* Cloud deployment (AWS / Azure)
-* Automated ETL pipeline
-* Real-time customer scoring API
+Jay Selvam S
+📧 jayaselvam411@gmail.com
 
----
-
-## 👤 Author
-
-**Your Name**
-📧 Email: [your.email@example.com](mailto:your.email@example.com)
-🔗 LinkedIn: [https://linkedin.com/in/yourprofile](https://linkedin.com/in/yourprofile)
-🐙 GitHub: [https://github.com/your-username](https://github.com/your-username)
-
----
-
-⭐ If you found this project useful, feel free to star the repository!
+🔗 GitHub: https://github.com/Jay1212Hack
